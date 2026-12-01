@@ -1,6 +1,41 @@
 <!DOCTYPE html>
-<html>
-<body style="margin:0;background:transparent;">
-<img src="Banana.png">
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>Among Us Tachie</title>
+
+<style>
+body {
+    margin: 0;
+    background: transparent;
+    overflow: hidden;
+}
+
+.tachie {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    max-height: 100vh;
+    max-width: 100vw;
+}
+</style>
+</head>
+
+<body>
+
+<img id="tachie" class="tachie" src="Banana.png">
+
+<script>
+const params = new URLSearchParams(window.location.search);
+
+const character =
+    params.get("name") ||
+    params.get("img") ||
+    "Banana";
+
+document.getElementById("tachie").src =
+    character + ".png";
+</script>
+
 </body>
 </html>
